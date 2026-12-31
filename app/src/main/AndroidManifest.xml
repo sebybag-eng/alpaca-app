@@ -16,12 +16,8 @@
             </intent-filter>
             <meta-data android:name="android.accessibilityservice"
                 android:resource="@xml/accessibility_config" />
-        </service>
-    <manifest ...>
+                </service>
 
     <uses-permission android:name="android.permission.INTERNET" />
 
-    <application ...>
-        ...
-    </application>
 </manifest>
