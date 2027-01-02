@@ -27,6 +27,7 @@ public class MainActivity extends Activity {
         root.addView(btn("Power-up guide",()->showPowers()));
         root.addView(btn("Auto Clicker settings",()->showClicker()));
         root.addView(btn("Check native library file",()->showLibrary()));
+        root.addView(btn("WebSocket Connect",()->startActivity(new Intent(this, WebSocketActivity.class))));
         root.addView(text("Note: This app does not modify WePlay, bypass protections, or guarantee game results.",13));
     }
     void back(){ root.addView(btn("← Home",()->showHome())); }
@@ -34,8 +35,8 @@ public class MainActivity extends Activity {
         timerButton=btn("Start",()->{ if(timer!=null) timer.cancel(); timerButton.setEnabled(false); timer=new CountDownTimer(45000,1000){ public void onTick(long ms){timerText.setText(String.valueOf((ms+999)/1000));} public void onFinish(){timerText.setText("Time up!");timerButton.setEnabled(true);timerButton.setText("Start again");}}.start(); }); root.addView(timerButton);
         root.addView(btn("Reset",()->{if(timer!=null)timer.cancel();timerText.setText("45");timerButton.setEnabled(true);timerButton.setText("Start");})); back(); }
     void showTiles(){ base("16-tile tracker"); root.addView(text("Tap a tile to cycle: Unchecked → Seen → Done.",14));
-        for(int row=0;row<4;row++){ LinearLayout line=new LinearLayout(this); for(int col=0;col<4;col++){ final int n=row*4+col; Button b=new Button(this); b.setText("Tile "+(n+1)+"\nUnchecked"); b.setTextSize(10); b.setOnClickListener(v->{int state=(int)b.getTag()==0?1:(int)b.getTag()==1?2:0;b.setTag(state);b.setText("Tile "+(n+1)+"\n"+(state==0?"Unchecked":state==1?"Seen":"Done"));}); b.setTag(0); line.addView(b,new LinearLayout.LayoutParams(0,-2,1));} root.addView(line); } back(); }
-    void showPowers(){ base("Power-up guide"); String[][] data={{"Uplift","Use when the game offers a way to raise or move an item."},{"Undo","Use to reverse your most recent move when available."},{"Hammer","Use only after checking which tile or item will be affected."},{"Finger","Use for a targeted selection when the game asks for one."},{"Shuffle","Use when the current arrangement is difficult to work with."}}; for(String[] p:data){root.addView(text(p[0]+"\n"+p[1],16));} back(); }
+        for(int row=0;row<4;row++){ LinearLayout line=new LinearLayout(this); for(int col=0;col<4;col++){ final int n=row*4+col; Button b=new Button(this); b.setText("Tile "+(n+1)+"\nUnchecked"); b.setTextSize(10); b.setOnClickListener(v->{int state=(int)b.getTag()==0?1:((int)b.getTag()==1?2:0);b.setTag(state);b.setText("Tile "+(n+1)+"\n"+(state==0?"Unchecked":state==1?"Seen":"Done"));}); b.setTag(0); line.addView(b,new LinearLayout.LayoutParams(0,-2,1));} root.addView(line); } back(); }
+    void showPowers(){ base("Power-up guide"); String[][] data={{"Uplift","Use when the game offers a way to raise or move an item."},{"Hammer","Use only after checking which tile or item will be affected."},{"Undo","Use to reverse your most recent move when available."},{"Finger","Use for a targeted selection when the game asks for one."},{"Shuffle","Use when the current arrangement is difficult to work with."}}; for(String[] p:data){root.addView(text(p[0]+"\n"+p[1],16));} back(); }
     void showClicker(){ base("Auto Clicker"); root.addView(text("This feature requires you to enable the app's Accessibility Service yourself. Use only where automation is permitted. It taps a fixed point you choose; it does not solve or hack a game.",14));
         EditText x=new EditText(this); x.setHint("X coordinate (e.g. 500)"); x.setInputType(2); root.addView(x);
         EditText y=new EditText(this); y.setHint("Y coordinate (e.g. 900)"); y.setInputType(2); root.addView(y);
